@@ -2,16 +2,18 @@ const validator = require('..');
 
 const { expect } = require('chai');
 
-const { createReadStream } = require('node:fs');
+const { createReadStream, readFileSync } = require('node:fs');
 
 const BPMN_SCHEMA = 'test/xsd/bpmn/BPMN20.xsd';
 const UMLAUT_SCHEMA = 'test/xsd/Umlauts.xsd';
 const INCLUDE_SCHEMA = 'test/xsd/Include.xsd';
 const IMPORT_SCHEMA = 'test/xsd/Import.xsd';
 const OTHER_SCHEMA = 'test/xsd/Other.xsd';
+const LONG_MESSAGE_SCHEMA = 'test/xsd/LongMessage.xsd';
 
 const BPMN_FILE = 'test/diagram.bpmn';
 const INVALID_BPMN_FILE = 'test/invalid.bpmn';
+const LONG_MESSAGE_INVALID_FILE = 'test/long-message-invalid.xml';
 
 
 describe('validator', function() {
@@ -352,6 +354,46 @@ describe('validator', function() {
         expect(err).to.exist;
       });
 
+    });
+
+  });
+
+
+  describe('should keep messages longer than 8192 characters whole', function() {
+
+    async function expectWholeLongMessage(xml) {
+
+      let err;
+
+      // when
+      try {
+        await validator.validateXML(xml, LONG_MESSAGE_SCHEMA);
+      } catch (_err) {
+        err = _err;
+      }
+
+      // then
+      expect(err).to.exist;
+      expect(err.valid).to.be.false;
+      expect(err.result).to.eql('WITH_ERRORS');
+      expect(err.messages).to.have.length(1);
+
+      const [ message ] = err.messages;
+
+      expect(message.length).to.be.above(8192);
+      expect(message).to.match(/^\[error\] cvc-complex-type\.2\.4\.a: /);
+      expect(message).to.contain('ElementWithAVeryLongNameNumber0599');
+      expect(message).to.match(/\(3:12\)$/);
+    }
+
+
+    it('{ file }', function() {
+      return expectWholeLongMessage({ file: LONG_MESSAGE_INVALID_FILE });
+    });
+
+
+    it('string', function() {
+      return expectWholeLongMessage(readFileSync(LONG_MESSAGE_INVALID_FILE, 'utf-8'));
     });
 
   });

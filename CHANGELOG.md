@@ -39,4 +39,13 @@ ___Note:__ Yet to be released changes appear here._
 
 ## ...
 
+## 0.12.0
+
+* `FIX`: keep validation messages longer than 8192 characters whole
+* `FIX`: report a killed Java process as an invalid result
+
+## ...
+
+
 Check `git log` for earlier history.
+
