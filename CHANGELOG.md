@@ -6,6 +6,9 @@ All notable changes to [node-xsd-schema-validator](https://github.com/nikku/node
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: keep validation messages longer than 8192 characters whole
+* `FIX`: report a killed Java process as an invalid result
+
 ## 0.11.0
 
 * `FEAT`: add `insecure` option to be able to parse huge schemata ([#44](https://github.com/nikku/node-xsd-schema-validator/issues/44))
