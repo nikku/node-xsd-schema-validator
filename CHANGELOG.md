@@ -9,6 +9,7 @@ ___Note:__ Yet to be released changes appear here._
 ## 0.12.0
 
 * `FIX`: correct `insecure=true` in Java >= 25 ([#73](https://github.com/nikku/node-xsd-schema-validator/pull/73))
+* `CHORE`: test against alive nodes ([#72](https://github.com/nikku/node-xsd-schema-validator/pull/72))
 
 ## 0.11.0
 
