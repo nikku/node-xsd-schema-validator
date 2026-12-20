@@ -18,6 +18,12 @@ jobs:
       with:
         node-version: ${{matrix.node-version}}
         cache: 'npm'
+    - name: Use Java 25
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      with:
+        distribution: temurin
+        java-version: '25'
+    - run: java -version
     - name: Install dependencies
       run: npm ci
     - name: Build
@@ -41,6 +47,12 @@ jobs:
       with:
         node-version: ${{matrix.node-version}}
         cache: 'npm'
+    - name: Use Java 25
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      with:
+        distribution: temurin
+        java-version: '25'
+    - run: java -version
     - name: Install dependencies
       run: npm ci
     - name: Build
@@ -55,7 +67,7 @@ jobs:
       matrix:
         os: [ ubuntu-latest ]
         node-version: [ 24 ]
-        java-home: [ JAVA_HOME_8_X64, JAVA_HOME_11_X64 ]
+        java-version: [ '8', '11', '17', '21', '25' ]
 
     steps:
     - name: Checkout
@@ -65,13 +77,14 @@ jobs:
       with:
         node-version: ${{matrix.node-version}}
         cache: 'npm'
+    - name: Use Java ${{matrix.java-version}}
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      with:
+        distribution: temurin
+        java-version: ${{matrix.java-version}}
+    - run: java -version
     - name: Install dependencies
       run: npm ci
-    - name: Set JAVA_HOME
-      run: |
-        echo 'JAVA_HOME<<EOF' >> $GITHUB_ENV
-        echo "$${{matrix.java-home}}" >> $GITHUB_ENV
-        echo 'EOF' >> $GITHUB_ENV
     - name: Build
       env:
         LOG_DEBUG: 'xsd-schema-validator'
