@@ -8,7 +8,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
-        node-version: [ 20 ]
+        node-version: [ 24 ]
 
     steps:
     - name: Checkout
@@ -31,7 +31,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest ]
-        node-version: [ 22 ]
+        node-version: [ 22, 26 ]
 
     steps:
     - name: Checkout
@@ -54,7 +54,7 @@ jobs:
     strategy:
       matrix:
         os: [ ubuntu-latest ]
-        node-version: [ 20 ]
+        node-version: [ 24 ]
         java-home: [ JAVA_HOME_8_X64, JAVA_HOME_11_X64 ]
 
     steps:
