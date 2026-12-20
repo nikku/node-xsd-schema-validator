@@ -479,6 +479,29 @@ describe('validator', function() {
 
     });
 
+    it('should retain the schema expansion limit after insecure validation', async function() {
+
+      this.timeout(30000);
+
+      // given
+      await validator.validateXML({ file: VALID_MDFE_FILE }, MDFE_SCHEMA, { insecure: true });
+
+      let err;
+
+      // when
+      try {
+        await validator.validateXML({ file: VALID_MDFE_FILE }, MDFE_SCHEMA);
+      } catch (_err) {
+        err = _err;
+      }
+
+      // then
+      expect(err).to.exist;
+      expect(err.valid).to.be.false;
+      expect(err.result).to.eql('FATAL_ERROR');
+      expect(err.message).to.contain('5,000');
+    });
+
   });
 
 });

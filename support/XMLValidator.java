@@ -75,6 +75,9 @@ public class XMLValidator implements ErrorHandler {
 
     if (insecure) {
       sf.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, false);
+
+      // Disabling secure processing alone does not remove this limit on newer JDKs.
+      sf.setProperty("http://www.oracle.com/xml/jaxp/properties/maxOccurLimit", "0");
     }
 
     Schema schema = sf.newSchema(new File(fileName));
